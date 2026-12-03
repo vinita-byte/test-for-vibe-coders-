@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #09080A;
+    color: #FFF1F5;
+    margin: 0;
+    min-height: 100vh;
+  }
+}
+
+/* Custom thin crimson-tinted scrollbar for calculation tape */
+.tape-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.tape-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.tape-scroll::-webkit-scrollbar-thumb {
+  background: #2C2127;
+  border-radius: 9999px;
+}
+.tape-scroll::-webkit-scrollbar-thumb:hover {
+  background: #47323C;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
